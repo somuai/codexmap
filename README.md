@@ -27,7 +27,7 @@ When autonomous AI agents or multi-agent loops generate software codebases, they
 * Syntactic safety slips (unhandled exceptions, loose equality, dangerous `eval` calls, or TypeScript `: any` types) bypass traditional compiler checks.
 * Existing tools lack real-time visibility, causing AI generation runs to cascade into unrecoverable compilation failures—an effect known as **Architectural Collapse**.
 
-**CodexMap** solves this by establishing a real-time developer cockpit and closed-loop self-healing framework. It maps code generation as a live interactive graph, continuously evaluates 5-dimensional drift scores in background agent threads, and automatically dispatches scoped LLM re-anchoring routines to repair drifted files without human intervention—all while strictly preventing infinite repair loops.
+**CodexMap** solves this by establishing a real-time developer cockpit and closed-loop self-healing framework. It maps code generation as a live interactive graph, continuously evaluates 5-dimensional drift scores in background agent threads, and can dispatch scoped repair attempts for files flagged as drifted, with retry caps and repeat-state detection.
 
 ---
 
@@ -36,9 +36,9 @@ When autonomous AI agents or multi-agent loops generate software codebases, they
 * **4-Agent Actor Pipeline**: Dedicated concurrent sidecars for file-mapping (`Cartographer`), drift-scoring (`Sentinel`), LLM code repair (`Healer`), and WebSocket streaming (`Broadcaster`).
 * **5-Component Scoring Matrix**: Real-time evaluation combining semantic vector distance ($S_1$), vectorless lexical BM25 matching ($S_2$), architectural tree coherence ($A$), static AST type safety heuristics ($T$), and PageRank graph centrality penalty ($D$).
 * **Closed-Loop Self-Healing**: Automatically catches drifted files ($S_{\text{final}} < 0.40$) and triggers scoped LLM re-invocations to rewrite and re-anchor code targets.
-* **Infinite Loop Prevention (Re-Anchor Registry)**: Uses cryptographic SHA-256 state-signature tracking to cap repair retries and stop oscillating sister-node edit loops ($0\%$ runaway repair risk).
+* **Infinite Loop Prevention (Re-Anchor Registry)**: Uses cryptographic SHA-256 state-signature tracking to cap repair retries and stop oscillating sister-node edit loops.
 * **Model-Agnostic Engine Adapters**: Standardized plug-and-play adapter interface supporting Google Gemini, OpenAI Codex, and deterministic simulation engines (`--engine fake`).
-* **Zero-Jitter Visual Cockpit**: Cytoscape.js interactive knowledge graph with decoupled layout computation, animated score deduction bars, and live API token/cost financial auditing.
+* **Live Visual Cockpit**: Cytoscape.js interactive knowledge graph with decoupled layout computation, animated score deduction bars, and live API token/cost financial auditing.
 
 ---
 
